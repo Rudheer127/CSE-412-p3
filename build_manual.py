@@ -16,10 +16,10 @@ CONFIG = dict(
     youtube="[PASTE YOUTUBE LINK]",
     github="https://github.com/Rudheer127/CSE-412-p3",
     members=[  # name, student id, role, % contribution
-        ("Vinay Krishna Lingamaneni", "[ID]", "[fill in]", "[__]%"),
-        ("Rudheer Reddy Chinthakuntla", "[ID]", "[fill in]", "[__]%"),
-        ("Ganesh Chandra Kolli", "[ID]", "[fill in]", "[__]%"),
-        ("Lalith Aditya Suryadevara", "[ID]", "[fill in]", "[__]%"),
+        ("Rudheer Reddy Chintakuntla", "1230854094", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Vinay Krishna Lingamaneni", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Lalith Aditya Suryadevara", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Ganesh Kolli", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
     ],
 )
 C = CONFIG
