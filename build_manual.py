@@ -17,9 +17,9 @@ CONFIG = dict(
     github="https://github.com/Rudheer127/CSE-412-p3",
     members=[  # name, student id, role, % contribution
         ("Rudheer Reddy Chintakuntla", "1230854094", "Shared: database design, app development, testing, documentation, demo video", "25%"),
-        ("Vinay Krishna Lingamaneni", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
-        ("Lalith Aditya Suryadevara", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
-        ("Ganesh Kolli", "[ID]", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Vinay Krishna Lingamaneni", "1230018350", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Lalith Aditya Suryadevara", "1229460403", "Shared: database design, app development, testing, documentation, demo video", "25%"),
+        ("Ganesh Kolli", "1230109675", "Shared: database design, app development, testing, documentation, demo video", "25%"),
     ],
 )
 C = CONFIG
