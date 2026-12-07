@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(HERE, "screenshots")
 
 CONFIG = dict(
-    group_id="[GROUP ID]",
+    group_id="36",
     youtube="[PASTE YOUTUBE LINK]",
     github="https://github.com/Rudheer127/CSE-412-p3",
     members=[  # name, student id, role, % contribution
@@ -185,7 +185,7 @@ def build_pdf(path):
 
 
 if __name__ == "__main__":
-    pdf_name = (C["group_id"] if not C["group_id"].startswith("[") else "GroupID") + ".pdf"
+    pdf_name = f"Group{C['group_id']}.pdf"
     build_docx(os.path.join(HERE, "Application_Manual.docx"))
     build_pdf(os.path.join(HERE, pdf_name))
     import fitz
