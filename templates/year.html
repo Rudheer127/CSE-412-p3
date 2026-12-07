@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% from "_fields.html" import field, cell %}{% block body %}
+<div class="head">
+  <div><a class="crumb" href="{{ url_for('dashboard') }}">&larr; All tax years</a>
+    <h1>Tax year {{ year.tax_year }}
+      <span class="badge {{ year.record_status }}" style="vertical-align:middle;margin-left:6px">{{ year.record_status|label }}</span></h1></div>
+  <span class="sp"></span>
+  {% if year.result_type %}<span class="muted">{{ year.result_type|label }}: <b style="color:var(--ink)">{{ year.result_amount|money }}</b></span>{% endif %}
+</div>
+
+<div class="stats">
+  <div class="stat"><small>Total income</small><b>{{ counts.t_income|money }}</b></div>
+  <div class="stat"><small>Total expenses</small><b>{{ counts.t_expense|money }}</b></div>
+  <div class="stat"><small>Tax paid</small><b>{{ counts.t_paid|money }}</b></div>
+  <div class="stat"><small>Documents pending</small><b>{{ counts.pending }}</b></div>
+</div>
+
+<div class="card">
+  <div class="tabs">
+    {% for key, kk in KINDS.items() %}
+      <a class="{{ 'on' if key == tab }}" href="{{ url_for('year_view', year_id=year.tax_year_id, tab=key) }}">{{ kk.title }}<span>{{ counts[key] }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="toolbar">
+    <form method="get">
+      <input type="hidden" name="tab" value="{{ tab }}">
+      <input type="search" name="q" value="{{ kw }}" placeholder="Filter {{ k.title|lower }}&hellip;">
+      <button class="btn sec sm">Filter</button>
+      {% if kw %}<a class="btn sec sm" href="{{ url_for('year_view', year_id=year.tax_year_id, tab=tab) }}">Clear</a>{% endif %}
+    </form>
+  </div>
+  <table>
+    <thead><tr>{% for f in k.fields %}<th class="{{ 'num' if f[2]=='number' }}">{{ f[1] }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      {% for f in k.fields %}<td class="{{ 'num' if f[2]=='number' }}">{{ cell(f, r[f[0]]) }}</td>{% endfor %}
+      <td class="act">
+        <a href="{{ url_for('record_edit', kind=tab, pk=r[k.pk]) }}">Edit</a>
+        <form class="inline" method="post" action="{{ url_for('record_delete', kind=tab, pk=r[k.pk]) }}"
+              onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="{{ k.fields|length + 1 }}" class="empty">{{ 'Nothing matches that filter.' if kw else 'No records yet.' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <details class="panel" {{ 'open' if not rows and not kw }}>
+    <summary>Add {{ k.title|lower }} record</summary>
+    <form class="pad form" method="post" action="{{ url_for('record_add', year_id=year.tax_year_id, kind=tab) }}">
+      {% for f in k.fields %}{{ field(f) }}{% endfor %}
+      <div class="end"><button class="btn">Add record</button></div>
+    </form>
+  </details>
+</div>
+
+<div class="card">
+  <details class="panel" style="border-top:0">
+    <summary>Status, result and delete year</summary>
+    <form class="pad form" method="post" action="{{ url_for('year_update', year_id=year.tax_year_id) }}">
+      <label>Status<select name="record_status">
+        {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == year.record_status }}>{{ s|label }}</option>{% endfor %}
+      </select></label>
+      <label>Result<select name="result_type">
+        <option value="">None</option>
+        <option value="refund" {{ 'selected' if year.result_type == 'refund' }}>Refund</option>
+        <option value="amount_owed" {{ 'selected' if year.result_type == 'amount_owed' }}>Amount owed</option>
+      </select></label>
+      <label>Amount ($)<input name="result_amount" type="number" step="0.01" min="0" value="{{ year.result_amount or '' }}"></label>
+      <div class="end"><button class="btn">Save</button>
+        <span class="muted" style="align-self:center">A result can only be saved when the status is Filed.</span></div>
+    </form>
+    <form class="pad" style="padding-top:0" method="post" action="{{ url_for('year_delete', year_id=year.tax_year_id) }}"
+          onsubmit="return confirm('Delete this year and ALL its records?')">
+      <button class="btn danger sm">Delete this tax year</button></form>
+  </details>
+</div>
+{% endblock %}

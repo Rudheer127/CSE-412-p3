@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_fields.html" import field %}{% block body %}
+<div class="head"><div>
+  <a class="crumb" href="{{ url_for('year_view', year_id=rec.tax_year_id, tab=kind) }}">&larr; Back to tax year</a>
+  <h1>Edit {{ k.title|lower }} record</h1></div></div>
+<form class="card" method="post"><div class="pad form">
+  {% for f in k.fields %}{{ field(f, rec[f[0]]) }}{% endfor %}
+  <div class="end"><button class="btn">Save changes</button>
+    <a class="btn sec" href="{{ url_for('year_view', year_id=rec.tax_year_id, tab=kind) }}">Cancel</a></div>
+</div></form>
+{% endblock %}

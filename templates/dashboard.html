@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><h1>My tax years</h1><span class="sp"></span>
+  <form class="bar" method="post" action="{{ url_for('year_add') }}" style="flex-wrap:nowrap">
+    <input name="tax_year" type="number" min="2000" max="2100" value="2027" required style="width:100px" aria-label="Tax year">
+    <button class="btn">Add year</button>
+  </form>
+</div>
+<div class="card">
+<table>
+  <thead><tr><th>Year</th><th>Status</th><th class="num">Income</th><th class="num">Expenses</th>
+      <th class="num">Tax paid</th><th class="num">Docs pending</th><th>Result</th><th></th></tr></thead>
+  <tbody>
+  {% for y in years %}
+  <tr>
+    <td><b>{{ y.tax_year }}</b></td>
+    <td><span class="badge {{ y.record_status }}">{{ y.record_status|label }}</span></td>
+    <td class="num">{{ y.income|money }}</td><td class="num">{{ y.expenses|money }}</td>
+    <td class="num">{{ y.paid|money }}</td><td class="num">{{ y.docs_pending }}</td>
+    <td>{% if y.result_type %}{{ y.result_type|label }} &middot; {{ y.result_amount|money }}{% else %}<span class="muted">&ndash;</span>{% endif %}</td>
+    <td class="act"><a href="{{ url_for('year_view', year_id=y.tax_year_id) }}">Open &rarr;</a></td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="empty">No tax years yet. Add one above to get started.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

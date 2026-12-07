@@ -1,0 +1,20 @@
+{% macro field(f, val=none) %}
+{% set col, lbl, typ, opts, req = f %}
+<label>{{ lbl }}
+  {% if typ == 'select' %}
+    <select name="{{ col }}">{% for o in opts %}<option value="{{ o }}" {{ 'selected' if val == o }}>{{ o }}</option>{% endfor %}</select>
+  {% else %}
+    <input name="{{ col }}" type="{{ typ }}" {{ 'required' if req }} {{ 'step=0.01 min=0.01' if typ == 'number' }}
+           value="{{ val if val is not none else '' }}" {{ 'maxlength=150' if typ == 'text' }}>
+  {% endif %}
+</label>
+{% endmacro %}
+
+{# display one table cell value #}
+{% macro cell(f, v) -%}
+  {%- if f[0] == 'received_status' %}<span class="badge {{ v }}">{{ v|label }}</span>
+  {%- elif f[2] == 'number' %}{{ v|money }}
+  {%- elif f[3] and v %}{{ v|label }}
+  {%- elif v is none %}<span class="muted">&ndash;</span>
+  {%- else %}{{ v }}{% endif -%}
+{%- endmacro %}
