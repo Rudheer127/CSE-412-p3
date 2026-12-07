@@ -14,7 +14,7 @@ S = os.path.join(HERE, "screenshots")
 CONFIG = dict(
     group_id="[GROUP ID]",
     youtube="[PASTE YOUTUBE LINK]",
-    github="[PASTE GITHUB LINK]",
+    github="https://github.com/Rudheer127/CSE-412-p3",
     members=[  # name, student id, role, % contribution
         ("Vinay Krishna Lingamaneni", "[ID]", "[fill in]", "[__]%"),
         ("Rudheer Reddy Chinthakuntla", "[ID]", "[fill in]", "[__]%"),
