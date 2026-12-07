@@ -12,7 +12,7 @@ Read the spoken parts out loud twice before recording. They are written to be sa
 5. Log out of the app so the recording starts on the login page.
 6. Record one continuous screen capture with a shared call, or take turns on one machine. Speak at a normal pace. A short pause between sections is fine, you can trim it.
 
-Numbers you will see (after a fresh setup, logged in as Maya, tax year 2026): total income $65,250.00, expenses $629.99, tax paid $9,450.00, 3 documents pending.
+Numbers you will see (after a fresh setup, logged in as Maya, tax year 2026): total income $73,738.42, expenses $629.99, tax paid $9,450.00, 3 documents pending.
 
 ---
 
@@ -62,9 +62,9 @@ On Documents you can see which ones have arrived and which are still pending. Th
 
 Each tab has a filter. I'll search wages, and it narrows the list to those rows. Clear brings them back.
 
-**Action:** click Search in the top bar. Record type: Expenses. Minimum amount: 500. Click Search.
+**Action:** click Search in the top bar. Record type: Expenses. Minimum amount: 400. Click Search.
 
-The Search page looks across all of a user's years. I'll pick expenses, set a minimum of 500, and it finds the one over that amount, the $629.99 tablet. Lalith will take it from here and add some data.
+The Search page looks across all of a user's years. I'll pick expenses, set a minimum of 400, and it finds the two that are over that amount, a home office expense from 2025 and a medical one from 2026. Lalith will take it from here and add some data.
 
 ---
 
